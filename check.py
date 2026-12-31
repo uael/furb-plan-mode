@@ -10,6 +10,7 @@ def refuses(w):
   assert "bash is refused" in w.go("await bash('echo one > b.txt')")
   assert "write is refused" in w.go("await write('b.txt', 'one')")
   assert "ask is refused" in w.go("await ask(str, 'Write it', 'judge')")
+  assert "say to another agent is refused" in w.go("say('Write it', 'judge')") and "refused" not in w.go("await kit('plan-mode')") + w.go("say('I would write it')")
   assert "one of a" in w.go("print(await read('a.txt', span()))")
   assert not pathlib.Path(w.folder, "b.txt").exists()
 
@@ -50,5 +51,5 @@ see/30 It ran
 holds test -e made"""
 
 if __name__ == "__main__":
-  kit.prove(HERE, {refuses: ("not _looks(kind, *words)", "False"), his: ('elif program.get()[:5] == "reply"', "elif False"), stays: ('if on: held.add("plan")', 'if on: held.add("plan "[:4 + (me.sent < 1)])')}, files={"a.txt": "one of a"})
+  kit.prove(HERE, {refuses: [("_may(kind, _looks(kind, *words))", "pass"), ('_may("say to another agent"', '("say"'), ('"look", "kit"', '"look"')], his: ('elif program.get()[:5] == "reply"', "elif False"), stays: ('if on: held.add("plan")', 'if on: held.add("plan "[:4 + (me.sent < 1)])')}, files={"a.txt": "one of a"})
   play.prove(HERE, {"plan": (WINDOW, ("on=not on_()", "on=on_()"))})

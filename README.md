@@ -1,7 +1,24 @@
-# Plan mode, a kit of [furb](https://github.com/uael/furb2)
+# Plan mode
 
-ctrl+t, or `/plan`, and the agent only thinks and answers: no file changes, no command begins and no other agent gets work. `plan` stands in the window for as long as that holds, also after a restart. The same key, or `/plan no`, lets it work again, and only a person can do that.
+Lets the agent plan before it changes anything. Press Ctrl+T or type /plan, and it only reads, thinks and answers. It changes no file and runs no command until you press Ctrl+T again.
 
-To begin, type `/install uael/furb-plan-mode`.
+It's a kit for [furb](https://github.com/uael/furb). In a session, type:
 
-What ran before goes on, and what you run yourself runs. `check.py` holds what it promises, each with a planted fault.
+```
+/install plan-mode
+```
+
+Press `ctrl+t`, then write `How would you split this module?`. The word `plan` appears next to the model and stays there until you end it, even after a restart.
+
+| To | Do |
+| --- | --- |
+| start or end it | press `ctrl+t` |
+| start it | type `/plan` |
+| end it | type `/plan no`, or click `plan` |
+
+The agent can start it too, for example when you write `Let's talk first`. Only a person can end it.
+
+## Limits
+
+- No command runs at all, not even one that only looks, such as `git log` or a search of the web.
+- What was running before goes on, and commands that you type yourself still run.

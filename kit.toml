@@ -1,2 +1,2 @@
-title = "Plan"
-about = "By one key the agent only thinks and answers: no file changes and no command runs until you take it back."
+title = "Plan mode"
+about = "Lets the agent plan before it changes anything. Press Ctrl+T or type /plan, and it only reads, thinks and answers. It changes no file and runs no command until you press Ctrl+T again."

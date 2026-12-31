@@ -1,7 +1,9 @@
 """plan-mode: only thinks and answers, with no file changed, when a person wants to talk first."""
 COMMANDS = {"plan": "Only think and answer: no file changes and no command runs until /plan no"}
-FIRST = {"plan_mode": lambda: planned()}
-LOOKS = "read", "files", "look"
+async def MINE():
+  if planned(): yield "# Plan mode is on\nplanned()"
+if "sets_up" not in __builtins__: FIRST = {"plan_mode": lambda: planned()}  # for furb 0.5
+LOOKS = "read", "look", "kit"
 ASKS = "sessions", "find", "past", "whole", "context", "settings", "models"  # what `furb` can be asked with nothing changed
 
 def plan(on: bool = True):
@@ -19,7 +21,14 @@ def planned():
 def _looks(kind, first="", *_):
   return kind in LOOKS or kind == "ask" and (first[:1] == "@" or first == me.name) or kind == "furb" and first["do"] in ASKS
 
+def _may(kind, looks):
+  """What a person runs and what a kit does by itself passes, and job1 is a def that the agent planned."""
+  if "plan" in held and program.get()[:3] in ("rep", "job") and not looks: raise Refused(f"{kind} is refused: a person wants you to only think and answer. Look with read(), and say what you would do")
+
 def call(kind, *words, **how):
-  if "plan" in held and program.get()[:3] in ("rep", "job") and not _looks(kind, *words):
-    raise Refused(f"{kind} is refused: a person wants you to only think and answer. Look with read(), and say what you would do")
-  return below["call"](kind, *words, **how)  # what a person runs and what a kit does by itself passes, and job1 is a def that the agent planned
+  _may(kind, _looks(kind, *words))
+  return below["call"](kind, *words, **how)
+
+def say(text, to="", about=""):
+  _may("say to another agent", to[:1] in ("", "@"))
+  return below["say"](text, to, about)
