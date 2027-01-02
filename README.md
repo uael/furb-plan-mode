@@ -2,6 +2,8 @@
 
 Lets the agent plan before it changes anything. Press Ctrl+T or type /plan, and it only reads, thinks and answers. It changes no file and runs no command until you press Ctrl+T again.
 
+<img src="window.webp" width="760" alt="In plan mode the agent answers with three steps and changes no file. The word plan stands beside the model.">
+
 It's a kit for [furb](https://github.com/uael/furb). In a session, type:
 
 ```
